@@ -99,4 +99,49 @@ mod tests {
         // Act / Assert
         assert!(matches!(reg.get_model("missing"), Err(TensorflowError::ModelNotFound(_))));
     }
+
+    #[test]
+    fn test_compile_sets_state_and_hyperparams_aaa() {
+        // Arrange
+        let mut m = TfModel::new("net");
+        // Act
+        m.compile("sgd", "mse");
+        // Assert
+        assert_eq!(m.state, TfModelState::Compiled);
+        assert_eq!(m.optimizer, "sgd");
+        assert_eq!(m.loss, "mse");
+    }
+
+    #[test]
+    fn test_train_accumulates_epochs_aaa() {
+        // Arrange
+        let mut m = TfModel::new("net");
+        m.compile("adam", "crossentropy");
+        // Act
+        m.train(10).unwrap();
+        m.train(5).unwrap();
+        // Assert
+        assert_eq!(m.epochs_trained, 15);
+        assert_eq!(m.state, TfModelState::Trained);
+    }
+
+    #[test]
+    fn test_layer_units_optional_preserved_aaa() {
+        // Arrange / Act
+        let l = TfLayer::new("dense1", LayerType::Dense, Some(256)).unwrap();
+        let l2 = TfLayer::new("drop", LayerType::Dropout, None).unwrap();
+        // Assert
+        assert_eq!(l.units, Some(256));
+        assert_eq!(l2.units, None);
+    }
+
+    #[test]
+    fn test_untrained_model_not_in_trained_list_aaa() {
+        // Arrange
+        let mut reg = TfRegistry::new();
+        reg.register(TfModel::new("raw"));
+        // Act / Assert
+        assert!(reg.trained_models().is_empty());
+    }
+
 }
