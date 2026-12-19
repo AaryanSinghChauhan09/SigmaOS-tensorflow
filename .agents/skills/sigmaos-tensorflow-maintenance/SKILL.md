@@ -1,6 +1,6 @@
 ---
 name: sigmaos-tensorflow-maintenance
-description: Maintain SigmaOS-tensorflow (system): TensorFlow model lifecycle management for SigmaOS
+description: "Maintain SigmaOS-tensorflow (system): TensorFlow model lifecycle management for SigmaOS"
 ---
 
 # SigmaOS-tensorflow Maintenance & Parity Skill
