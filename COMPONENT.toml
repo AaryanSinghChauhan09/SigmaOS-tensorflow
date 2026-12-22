@@ -4,5 +4,9 @@ version = "0.1.0"
 category = "ml-dl"
 description = "TensorFlow model lifecycle management for SigmaOS"
 
+[contract]
+provides = ["sigmaos-tensorflow"]
+depends_on = []
+
 [maturity]
 status = "implemented"
