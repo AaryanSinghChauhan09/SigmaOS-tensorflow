@@ -2,6 +2,15 @@
 Category: ml-dl
 Follow SigmaOS development guidelines.
 
+## Build & Test
+
+```sh
+cargo build
+cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
+```
+
 ## Repository Skill
 
 - Read `.agents/skills/sigmaos-tensorflow-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
