@@ -3,6 +3,7 @@ name = "SigmaOS-tensorflow"
 version = "0.1.0"
 category = "ml-dl"
 description = "TensorFlow model lifecycle management for SigmaOS"
+license = "GPL-3.0-or-later"
 
 [contract]
 provides = ["sigmaos-tensorflow"]
