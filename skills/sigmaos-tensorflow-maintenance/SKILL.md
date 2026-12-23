@@ -20,7 +20,7 @@ Use this skill whenever modifying `SigmaOS-tensorflow` code, tests, manifests, o
 | **Language** | unknown |
 | **License** | GPL-3.0-or-later |
 | **Tier** | Not declared in COMPONENT.toml |
-| **Provides** | None declared |
+| **Provides** | "sigmaos-tensorflow" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
